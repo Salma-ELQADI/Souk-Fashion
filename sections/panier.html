@@ -1,0 +1,24 @@
+<div id="panier" class="hidden fixed inset-0 z-50 flex justify-end">
+  <div onclick="fermerPanier()" class="flex-1 bg-black/50"></div>
+  <div class="w-96 bg-cream flex flex-col shadow-2xl">
+
+    <div class="bg-navy text-cream px-6 py-4 flex items-center justify-between">
+      <h3 class="font-bold text-lg">Mon Panier 🛒</h3>
+      <button onclick="fermerPanier()" class="text-cream/70 text-2xl leading-none">×</button>
+    </div>
+
+    <div id="liste-panier" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+      <p class="text-navy/50 text-sm text-center mt-10">Votre panier est vide.</p>
+    </div>
+
+    <div class="px-6 py-4 border-t border-navy/10 bg-white">
+      <div class="flex justify-between text-navy font-bold text-lg mb-4">
+        <span>Total</span>
+        <span id="total-panier">0 MAD</span>
+      </div>
+      <button onclick="commander()" class="w-full bg-terra text-white py-3 rounded-full font-semibold text-sm">Commander maintenant</button>
+      <button onclick="fermerPanier()" class="w-full mt-2 border border-navy/20 text-navy py-3 rounded-full text-sm">Continuer les achats</button>
+    </div>
+
+  </div>
+</div>

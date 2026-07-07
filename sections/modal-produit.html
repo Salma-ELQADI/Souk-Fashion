@@ -1,0 +1,19 @@
+<div id="fond-modal" onclick="fermerModal()" class="hidden fixed inset-0 bg-black/60 z-50"></div>
+<div id="fenetre-produit" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="bg-cream rounded-2xl shadow-2xl w-[640px]" onclick="event.stopPropagation()">
+    <div class="flex">
+      <img id="photo-produit" src="" alt="" class="w-64 h-80 object-cover rounded-l-2xl"/>
+      <div class="p-6 flex flex-col justify-between flex-1">
+        <div>
+          <button onclick="fermerModal()" class="float-right text-navy/50 text-2xl font-bold leading-none">×</button>
+          <h2 id="nom-produit"  class="text-navy text-2xl font-bold mb-2"></h2>
+          <p  id="desc-produit" class="text-navy/60 text-sm mb-4"></p>
+          <span id="prix-produit" class="text-terra text-2xl font-bold block mb-4"></span>
+          <p class="text-navy text-sm font-medium mb-2">Taille :</p>
+          <div id="choix-tailles" class="flex gap-2 flex-wrap"></div>
+        </div>
+        <button id="bouton-ajouter" class="w-full bg-navy text-white py-3 rounded-full font-semibold mt-4">Ajouter au panier</button>
+      </div>
+    </div>
+  </div>
+</div>

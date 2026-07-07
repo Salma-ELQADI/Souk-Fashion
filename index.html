@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=1280"/>
+  <title>Souk Fashion – Mode Femme & Homme</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        screens: {},
+        extend: {
+          colors: {
+            navy:    '#0d2648',
+            terra:   '#dc6e4b',
+            caramel: '#c8974e',
+            cream:   '#fefffb',
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+
+<body class="font-sans">
+
+  <header class="sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+
+      <a href="#">
+        <img src="img/logo.png" alt="Souk Fashion" class="h-16 w-auto"/>
+      </a>
+
+      <nav class="flex items-center gap-6">
+        <a href="#femme" class="text-black text-sm font-medium">Femme</a>
+        <a href="#homme" class="text-black text-sm font-medium">Homme</a>
+        <button onclick="ouvrirPanier()" class="relative p-2 text-black">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 3h2l.4 2M7 13h10l4-9H5.4M7 13l-1.4 7h12.8M7 13L5.4 5
+                 M17 21a1 1 0 100-2 1 1 0 000 2zm-10 0a1 1 0 100-2 1 1 0 000 2z"/>
+          </svg>
+          <span id="compteur-panier"
+            class="absolute -top-1 -right-1 bg-terra text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">0</span>
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero-bg text-cream min-h-screen flex items-center px-6">
+      <div class="max-w-7xl mx-auto w-full flex justify-between items-center gap-10">
+
+        <div class="flex-1">
+          <p class="text-terra font-semibold text-sm uppercase tracking-widest mb-3">Nouvelle Collection 2026</p>
+          <h1 class="text-6xl font-bold leading-tight mb-5">
+            Style & Élégance<br/><span class="text-caramel">pour Tous</span>
+          </h1>
+          <p class="text-cream/80 text-lg mb-8 max-w-lg">
+            Découvrez la mode femme et homme au meilleur prix.
+            Des pièces tendance, un confort quotidien — bienvenue chez Souk Fashion.
+          </p>
+          <div class="flex gap-4">
+            <a href="#femme" class="bg-terra text-white px-8 py-3 rounded-full font-semibold text-sm">Collection Femme</a>
+            <a href="#homme" class="border border-cream/50 text-cream px-8 py-3 rounded-full font-semibold text-sm">Collection Homme</a>
+          </div>
+        </div>
+
+        <div class="flex-1 flex justify-end">
+          <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=500&q=80"
+            alt="Mode Souk Fashion" class="rounded-2xl w-80 h-96 object-cover shadow-2xl"/>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="femme" class="max-w-7xl mx-auto px-6 pt-16 pb-14">
+      <div class="mb-8">
+        <p class="text-terra text-sm font-semibold uppercase tracking-widest">Notre sélection</p>
+        <h2 class="text-navy text-3xl font-bold mt-1">Mode Femme</h2>
+      </div>
+      <div id="grille-femme" class="grid grid-cols-4 gap-6"></div>
+    </section>
+
+    <section id="homme" class="max-w-7xl mx-auto px-6 py-14">
+      <div class="mb-8">
+        <p class="text-caramel text-sm font-semibold uppercase tracking-widest">Notre sélection</p>
+        <h2 class="text-navy text-3xl font-bold mt-1">Mode Homme</h2>
+      </div>
+      <div id="grille-homme" class="grid grid-cols-4 gap-6"></div>
+    </section>
+
+    <section class="py-14 px-6" style="background:#19396a;">
+      <div class="max-w-xl mx-auto text-center">
+        <p class="text-terra text-sm font-semibold uppercase tracking-widest mb-2">Newsletter</p>
+        <h2 class="text-white text-2xl font-bold mb-3">Restez dans la tendance</h2>
+        <p class="text-white/70 text-sm mb-6">
+          Inscrivez-vous et recevez <strong>-10%</strong> sur votre première commande.
+        </p>
+        <form onsubmit="inscrireNewsletter(event)" class="flex gap-2">
+          <input type="email" id="email-newsletter" placeholder="votre@email.com" required
+            class="flex-1 px-4 py-3 rounded-full text-sm bg-white/10 text-white border border-white/20 placeholder-white/50"/>
+          <button type="submit" class="bg-terra text-white px-6 py-3 rounded-full text-sm font-semibold">S'inscrire</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-navy/10 pt-12 pb-6 px-6">
+    <div class="max-w-7xl mx-auto grid grid-cols-4 gap-10 pb-10 border-b border-navy/10">
+      <div>
+        <img src="img/logo.png" alt="Souk Fashion" class="h-12 mb-4"/>
+        <p class="text-navy/70 text-sm leading-relaxed">Souk Fashion — votre destination mode au Maroc.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-4 text-navy">Boutique</h4>
+        <ul class="space-y-2 text-sm text-navy/70">
+          <li><a href="#femme">Collection Femme</a></li>
+          <li><a href="#homme">Collection Homme</a></li>
+          <li><a href="#">Nouveautés</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-4 text-navy">Aide</h4>
+        <ul class="space-y-2 text-sm text-navy/70">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Livraison & Retours</a></li>
+          <li><a href="#">Guide des tailles</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-4 text-navy">Suivez-nous</h4>
+        <p class="text-navy/70 text-sm">soukfashion.ma</p>
+        <p class="text-navy/70 text-sm">contact@soukfashion.ma</p>
+      </div>
+    </div>
+    <p class="text-center text-navy/50 text-xs mt-6">© 2026 Souk Fashion by Salma EL QADI.</p>
+  </footer>
+
+  <div id="fond-modal" onclick="fermerModal()" class="hidden fixed inset-0 bg-black/60 z-50"></div>
+  <div id="fenetre-produit" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="bg-cream rounded-2xl shadow-2xl w-[640px]" onclick="event.stopPropagation()">
+      <div class="flex">
+        <img id="photo-produit" src="" alt="" class="w-64 h-80 object-cover rounded-l-2xl"/>
+        <div class="p-6 flex flex-col justify-between flex-1">
+          <div>
+            <button onclick="fermerModal()" class="float-right text-navy/50 text-2xl font-bold leading-none">×</button>
+            <h2 id="nom-produit"  class="text-navy text-2xl font-bold mb-2"></h2>
+            <p  id="desc-produit" class="text-navy/60 text-sm mb-4"></p>
+            <span id="prix-produit" class="text-terra text-2xl font-bold block mb-4"></span>
+            <p class="text-navy text-sm font-medium mb-2">Taille :</p>
+            <div id="choix-tailles" class="flex gap-2 flex-wrap"></div>
+          </div>
+          <button id="bouton-ajouter" class="w-full bg-navy text-white py-3 rounded-full font-semibold mt-4">Ajouter au panier</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="notification"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-navy text-white px-6 py-3 rounded-full shadow-xl z-50 text-sm font-medium">
+  </div>
+
+  <div id="panier" class="hidden fixed inset-0 z-50 flex justify-end">
+    <div onclick="fermerPanier()" class="flex-1 bg-black/50"></div>
+    <div class="w-96 bg-cream flex flex-col shadow-2xl">
+      <div class="bg-navy text-cream px-6 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-lg">Mon Panier 🛒</h3>
+        <button onclick="fermerPanier()" class="text-cream/70 text-2xl leading-none">×</button>
+      </div>
+      <div id="liste-panier" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+        <p class="text-navy/50 text-sm text-center mt-10">Votre panier est vide.</p>
+      </div>
+      <div class="px-6 py-4 border-t border-navy/10 bg-white">
+        <div class="flex justify-between text-navy font-bold text-lg mb-4">
+          <span>Total</span>
+          <span id="total-panier">0 MAD</span>
+        </div>
+        <button onclick="commander()" class="w-full bg-terra text-white py-3 rounded-full font-semibold text-sm">Commander maintenant</button>
+        <button onclick="fermerPanier()" class="w-full mt-2 border border-navy/20 text-navy py-3 rounded-full text-sm">Continuer les achats</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/donnees.js"></script>
+  <script src="js/panier.js"></script>
+  <script src="js/produits.js"></script>
+  <script src="js/interactions.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      afficherProduits(produits.filter(p => p.genre === 'femme'), 'grille-femme');
+      afficherProduits(produits.filter(p => p.genre === 'homme'), 'grille-homme');
+    });
+  </script>
+
+</body>
+</html>

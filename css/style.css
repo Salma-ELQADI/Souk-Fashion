@@ -1,0 +1,11 @@
+/* =============================================
+   SOUK FASHION – Styles
+   ============================================= */
+
+body  { background-color: #fefffb; }
+header { background: #cadaef; }
+footer { background: #cadaef; }
+
+.hero-bg {
+  background: linear-gradient(135deg, #0d2648 0%, #1a3a6b 100%);
+}
