@@ -61,8 +61,27 @@ function commander() {
     afficherNotification('Votre panier est vide !');
     return;
   }
+
+  /* Construire le message WhatsApp */
+  const lignes = panier.map(a =>
+    `• ${a.nom} (Taille: ${a.taille}) x${a.quantite} — ${a.prix * a.quantite} MAD`
+  );
+  const total = panier.reduce((s, a) => s + a.prix * a.quantite, 0);
+
+  const message =
+    `🛍️ *Nouvelle commande Souk Fashion*\n\n` +
+    lignes.join('\n') +
+    `\n\n` +
+    `💰 *Total : ${total} MAD*\n\n` +
+    `Merci de confirmer ma commande ! 🙏`;
+
+  /* Ouvrir WhatsApp */
+  const numero = '212629552187';
+  window.open(`https://wa.me/${numero}?text=${encodeURIComponent(message)}`, '_blank');
+
+  /* Fermer panier + vider */
   fermerPanier();
-  afficherNotification('🛍️ Commande confirmée ! Merci.');
+  afficherNotification('🛍️ Redirection vers WhatsApp...');
   panier = [];
   afficherPanier();
 }
