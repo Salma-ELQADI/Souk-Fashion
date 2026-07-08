@@ -1,25 +1,29 @@
+/* =============================================
+   SOUK FASHION – Affichage Produits & Recherche
+   ============================================= */
+
 function afficherProduits(liste, idGrille) {
   const grille = document.getElementById(idGrille);
   if (!grille) return;
 
   if (liste.length === 0) {
-    grille.innerHTML = '<p class="col-span-4 text-center text-navy/50 py-10">Aucun produit trouvé.</p>';
+    grille.innerHTML = '<p style="grid-column:span 4;text-align:center;color:rgba(13,38,72,0.4);padding:3rem 0;">Aucun produit trouvé.</p>';
     return;
   }
 
   grille.innerHTML = liste.map(p => `
-    <div class="bg-white rounded-2xl overflow-hidden shadow-sm cursor-pointer" onclick="ouvrirModal(${p.id})">
+    <div class="carte-produit" onclick="ouvrirModal(${p.id})">
 
-      <div class="h-56">
-        <img src="${p.image}" alt="${p.nom}" class="w-full h-full object-cover" loading="lazy"/>
+      <div class="carte-image-wrap">
+        <img src="${p.image}" alt="${p.nom}" class="carte-image" loading="lazy"/>
       </div>
 
-      <div class="p-4">
-        <h3 class="text-navy font-semibold text-sm mb-1 truncate">${p.nom}</h3>
-        <span class="text-terra font-bold">${p.prix} MAD</span>
+      <div class="carte-body">
+        <p class="carte-nom">${p.nom}</p>
+        <p class="carte-prix">${p.prix} MAD</p>
         <button
           onclick="event.stopPropagation(); ajouterAuPanier(produits.find(x => x.id === ${p.id}), produits.find(x => x.id === ${p.id}).tailles[0])"
-          class="mt-3 w-full bg-navy text-cream text-xs py-2 rounded-full font-medium">
+          class="carte-btn">
           + Ajouter au panier
         </button>
       </div>
@@ -29,8 +33,7 @@ function afficherProduits(liste, idGrille) {
 
 function rechercherProduits() {
   const desktop = document.getElementById('recherche');
-  const mobile  = document.getElementById('recherche-mobile');
-  const terme   = ((desktop ? desktop.value : '') || (mobile ? mobile.value : '')).toLowerCase();
+  const terme   = (desktop ? desktop.value : '').toLowerCase();
 
   ['femme', 'homme'].forEach(g => {
     const liste = terme

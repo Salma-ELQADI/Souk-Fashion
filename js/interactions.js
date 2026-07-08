@@ -13,8 +13,10 @@ function ouvrirModal(id) {
 
   document.getElementById('choix-tailles').innerHTML = produitActif.tailles.map(t => `
     <button onclick="choisirTaille('${t}')" id="taille-${t}"
-      class="bouton-taille px-3 py-1.5 border-2 rounded-lg text-xs font-semibold transition
-        ${t === tailleChoisie ? 'border-navy bg-navy text-white' : 'border-navy/20 text-navy hover:border-terra'}">
+      style="padding:6px 16px; border-radius:8px; font-size:0.8rem; font-weight:600; cursor:pointer;
+        border:2px solid ${t === tailleChoisie ? '#0d2648' : 'rgba(13,38,72,0.15)'};
+        background:${t === tailleChoisie ? '#0d2648' : 'transparent'};
+        color:${t === tailleChoisie ? 'white' : '#0d2648'};">
       ${t}
     </button>`).join('');
 
@@ -34,14 +36,16 @@ function fermerModal() {
 
 function choisirTaille(t) {
   tailleChoisie = t;
-  document.querySelectorAll('.bouton-taille').forEach(b => {
-    b.classList.remove('border-navy', 'bg-navy', 'text-white');
-    b.classList.add('border-navy/20', 'text-navy');
+  document.querySelectorAll('[id^="taille-"]').forEach(b => {
+    b.style.background = 'transparent';
+    b.style.border     = '2px solid rgba(13,38,72,0.15)';
+    b.style.color      = '#0d2648';
   });
   const btn = document.getElementById('taille-' + t);
   if (btn) {
-    btn.classList.add('border-navy', 'bg-navy', 'text-white');
-    btn.classList.remove('border-navy/20', 'text-navy');
+    btn.style.background = '#0d2648';
+    btn.style.border     = '2px solid #0d2648';
+    btn.style.color      = 'white';
   }
 }
 
