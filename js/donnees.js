@@ -1,126 +1,140 @@
+/* =============================================
+   SOUK FASHION – Produits Marocains
+   Note : Remplacez les images par vos propres
+   photos de vêtements pour un rendu authentique.
+   ============================================= */
+
 const produits = [
 
-  /* -------- FEMME -------- */
+  /* -------- CAFTANS & TAKCHITA FEMME -------- */
   {
-    id: 1, genre: 'femme', sous: 'robe',
-    nom: 'Robe Florale Été', prix: 299,
-    image: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400&q=80',
-    description: 'Robe légère aux imprimés floraux, parfaite pour les journées estivales.',
-    tailles: ['XS','S','M','L','XL'],
-    couleurs: ['#dc6e4b','#0d2648','#c8974e']
-  },
-  {
-    id: 2, genre: 'femme', sous: 'robe',
-    nom: 'Robe Midi Élégante', prix: 349,
-    image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&q=80',
-    description: 'Coupe midi raffinée, idéale pour les sorties du soir.',
-    tailles: ['S','M','L'],
-    couleurs: ['#0d2648','#1a1a1a']
-  },
-  {
-    id: 4, genre: 'femme', sous: 'haut',
-    nom: 'T-shirt Col V Premium', prix: 149,
-    image: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=400&q=80',
-    description: 'T-shirt col V en coton doux, basique indispensable.',
-    tailles: ['XS','S','M','L','XL','XXL'],
-    couleurs: ['#fefffb','#0d2648','#dc6e4b']
-  },
-  {
-    id: 5, genre: 'femme', sous: 'pantalon',
-    nom: 'Jean Taille Haute', prix: 399,
-    image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80',
-    description: 'Jean taille haute coupe slim, tendance et confortable.',
-    tailles: ['36','38','40','42','44'],
-    couleurs: ['#1a1a6b','#333333']
-  },
-  {
-    id: 6, genre: 'femme', sous: 'pantalon',
-    nom: 'Pantalon Lin Palazzo', prix: 279,
-    image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80',
-    description: 'Pantalon palazzo en lin, fluide et élégant.',
+    id: 1, genre: 'femme', sous: 'caftan',
+    nom: 'Caftan Royal Brodé', prix: 1850,
+    image: 'img/image1.png',
+    description: 'Caftan en velours royal avec broderies dorées faites à la main. Une pièce d\'exception pour les grandes occasions.',
     tailles: ['S','M','L','XL'],
-    couleurs: ['#c8974e','#fefffb','#0d2648']
+    couleurs: ['#722F37','#0d2648','#1a5c2a']
   },
   {
-    id: 7, genre: 'femme', sous: 'robe',
-    nom: 'Robe Maxi Plage', prix: 259,
-    image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80',
-    description: "Robe longue idéale pour la plage ou les soirées d'été.",
+    id: 2, genre: 'femme', sous: 'caftan',
+    nom: 'Caftan Soirée Doré', prix: 2200,
+    image: 'img/image2.png',
+    description: 'Caftan de soirée en soie naturelle avec reflets dorés et ceinture mdamma assortie.',
     tailles: ['XS','S','M','L'],
-    couleurs: ['#dc6e4b','#c8974e']
+    couleurs: ['#c8974e','#8B6914','#2c1810']
   },
   {
-    id: 8, genre: 'femme', sous: 'haut',
-    nom: 'Cardigan Doux Oversize', prix: 229,
-    image: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=400&q=80',
-    description: 'Cardigan oversize ultra-doux pour les journées cosy.',
+    id: 3, genre: 'femme', sous: 'takchita',
+    nom: 'Takchita Mariage Luxe', prix: 3500,
+    image: 'img/image3.png',
+    description: 'Takchita deux pièces pour mariage, ornée de broderies florales et dentelle de Fès.',
+    tailles: ['S','M','L'],
+    couleurs: ['#fefffb','#c8974e','#722F37']
+  },
+  {
+    id: 4, genre: 'femme', sous: 'caftan',
+    nom: 'Caftan Quotidien Chic', prix: 890,
+    image: 'img/image4.png',
+    description: 'Caftan décontracté en crêpe léger, idéal pour le quotidien avec une touche d\'élégance.',
+    tailles: ['XS','S','M','L','XL'],
+    couleurs: ['#dc6e4b','#0d2648','#2c6e49']
+  },
+  {
+    id: 5, genre: 'femme', sous: 'jabador',
+    nom: 'Jabador Femme Satiné', prix: 1200,
+    image: 'img/image1.png',
+    description: 'Jabador féminin en tissu satiné avec broderies sur le col et les poignets.',
     tailles: ['S','M','L','XL'],
-    couleurs: ['#c8974e','#fefffb','#333333']
+    couleurs: ['#1a3a6b','#722F37','#2c6e49']
+  },
+  {
+    id: 6, genre: 'femme', sous: 'caftan',
+    nom: 'Caftan Cérémonie Fassi', prix: 2800,
+    image: 'img/image2.png',
+    description: 'Caftan de cérémonie en brocart avec sfifa et khait typiques de Fès.',
+    tailles: ['M','L','XL'],
+    couleurs: ['#8B6914','#722F37','#0d2648']
+  },
+  {
+    id: 7, genre: 'femme', sous: 'takchita',
+    nom: 'Takchita Fiançailles', prix: 2600,
+    image: 'img/image3.png',
+    description: 'Takchita romantique pour fiançailles, broderies florales sur fond poudré.',
+    tailles: ['XS','S','M','L'],
+    couleurs: ['#f4a7b9','#c8974e','#fefffb']
+  },
+  {
+    id: 8, genre: 'femme', sous: 'caftan',
+    nom: 'Caftan Tradition Marrakchi', prix: 1600,
+    image: 'img/image4.png',
+    description: 'Caftan inspiré des traditions de Marrakech, couleurs riches et broderies géométriques.',
+    tailles: ['S','M','L','XL'],
+    couleurs: ['#2c1810','#0d2648','#1a5c2a']
   },
 
-  /* -------- HOMME -------- */
+  /* -------- VÊTEMENTS HOMME MAROCAINS -------- */
   {
-    id: 9, genre: 'homme', sous: 'chemise',
-    nom: 'Chemise Oxford Classique', prix: 249,
-    image: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80',
-    description: 'Chemise Oxford intemporelle, parfaite pour bureau ou soirée.',
+    id: 9, genre: 'homme', sous: 'djellaba',
+    nom: 'Djellaba Laine Atlas', prix: 1400,
+    image: 'img/image5.png',
+    description: 'Djellaba en pure laine du Moyen Atlas, coupe traditionnelle avec capuche brodée.',
     tailles: ['S','M','L','XL','XXL'],
-    couleurs: ['#fefffb','#0d2648','#dc6e4b']
+    couleurs: ['#3c2415','#0d2648','#1a1a1a']
   },
   {
-    id: 10, genre: 'homme', sous: 'chemise',
-    nom: 'Chemise Lin Été', prix: 219,
-    image: 'https://images.unsplash.com/photo-1607345366928-199ea26cfe3e?w=400&q=80',
-    description: 'Chemise en lin respirant pour un style décontracté estival.',
-    tailles: ['S','M','L','XL'],
-    couleurs: ['#c8974e','#fefffb','#0d2648']
-  },
-  {
-    id: 11, genre: 'homme', sous: 'veste',
-    nom: 'Veste Blazer Navy', prix: 599,
-    image: 'https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=400&q=80',
-    description: 'Blazer coupe moderne, élégant et polyvalent.',
-    tailles: ['S','M','L','XL'],
-    couleurs: ['#0d2648','#1a1a1a']
-  },
-  {
-    id: 12, genre: 'homme', sous: 'veste',
-    nom: 'Veste Casual Bomber', prix: 449,
-    image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&q=80',
-    description: 'Bomber léger style streetwear, confort et style au quotidien.',
+    id: 10, genre: 'homme', sous: 'jabador',
+    nom: 'Jabador Cérémonie Blanc', prix: 980,
+    image: 'img/image6.png',
+    description: 'Jabador blanc immaculé pour les cérémonies, avec broderies fines sur le col.',
     tailles: ['S','M','L','XL','XXL'],
-    couleurs: ['#0d2648','#333333','#dc6e4b']
+    couleurs: ['#fefffb','#c8974e','#0d2648']
   },
   {
-    id: 13, genre: 'homme', sous: 'pantalon',
-    nom: 'Chino Slim Fit', prix: 329,
-    image: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400&q=80',
-    description: 'Chino slim élégant, idéal pour toutes les occasions.',
-    tailles: ['38','40','42','44','46'],
-    couleurs: ['#c8974e','#0d2648','#333333']
+    id: 11, genre: 'homme', sous: 'djellaba',
+    nom: 'Djellaba Lin Été', prix: 750,
+    image: 'img/image7.png',
+    description: 'Djellaba légère en lin pour l\'été, coupe moderne et confort optimal.',
+    tailles: ['M','L','XL','XXL'],
+    couleurs: ['#c8974e','#f5f0e8','#3c2415']
   },
   {
-    id: 14, genre: 'homme', sous: 'pantalon',
-    nom: 'Jean Regular Denim', prix: 299,
-    image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80',
-    description: 'Jean coupe regular en denim de qualité, indémodable.',
-    tailles: ['38','40','42','44'],
-    couleurs: ['#1a1a6b','#333333']
+    id: 12, genre: 'homme', sous: 'burnous',
+    nom: 'Burnous Grand Prestige', prix: 3200,
+    image: 'img/image8.png',
+    description: 'Burnous en laine de haute qualité, symbole de prestige pour les grandes occasions.',
+    tailles: ['L','XL','XXL'],
+    couleurs: ['#fefffb','#c8974e']
   },
   {
-    id: 15, genre: 'homme', sous: 'chemise',
-    nom: 'Polo Élégant Piqué', prix: 179,
-    image: 'https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=400&q=80',
-    description: 'Polo en piqué de coton, classique et raffiné.',
-    tailles: ['S','M','L','XL','XXL'],
-    couleurs: ['#0d2648','#fefffb','#dc6e4b']
-  },
-  {
-    id: 16, genre: 'homme', sous: 'veste',
-    nom: 'Manteau Laine Hiver', prix: 799,
-    image: 'https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=400&q=80',
-    description: 'Manteau en laine chaude coupe droite, luxueux et chaud.',
+    id: 13, genre: 'homme', sous: 'jabador',
+    nom: 'Jabador Mariage Brodé', prix: 1350,
+    image: 'img/image5.png',
+    description: 'Jabador luxueux pour mariages avec broderies dorées sur le col et les manches.',
     tailles: ['S','M','L','XL'],
-    couleurs: ['#0d2648','#333333','#c8974e']
+    couleurs: ['#0d2648','#3c2415','#1a5c2a']
+  },
+  {
+    id: 14, genre: 'homme', sous: 'djellaba',
+    nom: 'Djellaba Moderne Casual', prix: 620,
+    image: 'img/image6.png',
+    description: 'Djellaba revisitée avec une coupe contemporaine, alliant tradition et modernité.',
+    tailles: ['S','M','L','XL','XXL'],
+    couleurs: ['#2c3e50','#c8974e','#3c2415']
+  },
+  {
+    id: 15, genre: 'homme', sous: 'jabador',
+    nom: 'Jabador Quotidien Confort', prix: 580,
+    image: 'img/image7.png',
+    description: 'Jabador décontracté en coton doux, parfait pour le quotidien.',
+    tailles: ['S','M','L','XL','XXL'],
+    couleurs: ['#dc6e4b','#fefffb','#0d2648']
+  },
+  {
+    id: 16, genre: 'homme', sous: 'burnous',
+    nom: 'Burnous Cérémonie Royal', prix: 2800,
+    image: 'img/image8.png',
+    description: 'Burnous royal pour occasions spéciales, finitions de haute couture marocaine.',
+    tailles: ['L','XL','XXL'],
+    couleurs: ['#fefffb','#3c2415']
   },
 ];

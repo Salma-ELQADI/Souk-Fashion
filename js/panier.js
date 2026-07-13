@@ -50,7 +50,7 @@ function afficherPanier() {
           <button onclick="changerQuantite(${i}, -1)" class="w-6 h-6 bg-navy/10 rounded-full text-navy text-xs font-bold">−</button>
           <span class="text-navy text-sm font-bold">${a.quantite}</span>
           <button onclick="changerQuantite(${i},  1)" class="w-6 h-6 bg-navy/10 rounded-full text-navy text-xs font-bold">+</button>
-          <button onclick="changerQuantite(${i}, -99)" class="ml-auto text-red-400 text-xs">🗑️</button>
+          <button onclick="changerQuantite(${i}, -99)" class="ml-auto text-red-400 text-xs"><i class="fa-solid fa-trash" style="color:#dc6e4b;"></i></button>
         </div>
       </div>
     </div>`).join('');

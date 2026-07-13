@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=1280"/>
-  <title>Souk Fashion – Mode Femme & Homme</title>
+  <title>Souk Fashion – Mode Traditionnelle Marocaine</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -13,16 +13,15 @@
         screens: {},
         extend: {
           colors: {
-            navy:    '#0d2648',
-            terra:   '#dc6e4b',
-            caramel: '#c8974e',
-            cream:   '#fefffb',
+            navy: '#0d2648', terra: '#dc6e4b', caramel: '#c8974e', cream: '#fefffb'
           }
         }
       }
     }
   </script>
   <link rel="stylesheet" href="css/style.css"/>
+  <!-- Font Awesome Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 </head>
 
 <body>
@@ -36,20 +35,32 @@
       </a>
 
       <nav class="flex items-center gap-8">
-        <a href="#femme" class="text-navy text-sm font-semibold tracking-wide hover:text-terra" style="transition:color 0.2s">Femme</a>
-        <a href="#homme" class="text-navy text-sm font-semibold tracking-wide hover:text-terra" style="transition:color 0.2s">Homme</a>
-        <a href="#newsletter" class="text-navy text-sm font-semibold tracking-wide hover:text-terra" style="transition:color 0.2s">Newsletter</a>
+        <a href="#femme" style="color:#0d2648;font-size:0.875rem;font-weight:600;text-decoration:none;letter-spacing:0.3px;">Femme</a>
+        <a href="#homme" style="color:#0d2648;font-size:0.875rem;font-weight:600;text-decoration:none;letter-spacing:0.3px;">Homme</a>
 
-        <button onclick="ouvrirPanier()" class="relative flex items-center gap-2 bg-navy text-cream px-5 py-2 rounded-full text-sm font-semibold" style="transition:background 0.2s">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M3 3h2l.4 2M7 13h10l4-9H5.4M7 13l-1.4 7h12.8M7 13L5.4 5
-                 M17 21a1 1 0 100-2 1 1 0 000 2zm-10 0a1 1 0 100-2 1 1 0 000 2z"/>
-          </svg>
-          Panier
+        <!-- Recherche -->
+        <div style="position:relative;">
+          <input id="recherche" type="text" placeholder="Chercher..."
+            oninput="rechercherProduits()"
+            style="padding:9px 16px 9px 38px; border-radius:999px; border:1.5px solid rgba(13,38,72,0.15); background:white; font-size:0.8rem; color:#0d2648; outline:none; width:200px;"/>
+          <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:rgba(13,38,72,0.4);font-size:0.85rem;"><i class="fa-solid fa-magnifying-glass"></i></span>
+        </div>
+
+        <button onclick="ouvrirPanier()"
+          style="position:relative;display:flex;align-items:center;gap:8px;background:#0d2648;color:#fefffb;padding:10px 22px;border-radius:999px;font-size:0.85rem;font-weight:700;border:none;cursor:pointer;">
+          <i class="fa-solid fa-bag-shopping"></i> Panier
           <span id="compteur-panier"
-            class="bg-terra text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">0</span>
+            style="background:#dc6e4b;color:white;font-size:0.7rem;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;">0</span>
         </button>
+
+        <!-- Bouton Favoris -->
+        <button onclick="ouvrirFavoris()"
+          style="position:relative;display:flex;align-items:center;gap:8px;background:white;color:#0d2648;padding:10px 22px;border-radius:999px;font-size:0.85rem;font-weight:700;border:1.5px solid rgba(13,38,72,0.15);cursor:pointer;">
+          <i class="fa-solid fa-heart" style="color:#dc6e4b;"></i> Favoris
+          <span id="compteur-favoris"
+            style="background:#dc6e4b;color:white;font-size:0.7rem;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;display:none;">0</span>
+        </button>
+
       </nav>
     </div>
   </header>
@@ -58,108 +69,148 @@
   <main>
 
     <!-- ========== HERO ========== -->
-    <section class="hero-bg text-cream min-h-screen flex items-center px-8">
-      <div class="max-w-7xl mx-auto w-full flex justify-between items-center gap-16">
+    <section class="hero-bg" style="min-height:100vh;display:flex;align-items:center;padding:0 3rem;">
+      <div class="hero-glow"></div>
 
-        <!-- Texte gauche -->
-        <div class="flex-1" style="max-width:560px">
-          <div class="badge-nouveau">
-            <span></span>
-            Nouvelle Collection 2026
-          </div>
+      <div class="max-w-7xl mx-auto w-full" style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1;">
 
-          <h1 class="hero-titre text-cream mb-6">
-            Style &amp;<br/>
-            <span style="color:#c8974e">Élégance</span><br/>
-            pour Tous
+        <!-- Texte -->
+        <div>
+          <div class="hero-line"></div>
+
+          <h1 class="hero-titre" style="margin-bottom:1.75rem;">
+            L'Art de la<br/>
+            <span class="accent">Mode</span><br/>
+            <span class="accent2">Marocaine</span>
           </h1>
 
-          <p style="color:rgba(254,255,251,0.7); font-size:1.05rem; line-height:1.7; margin-bottom:2.5rem; max-width:440px;">
-            Découvrez la mode femme et homme au meilleur prix.
-            Des pièces tendance, un confort quotidien — bienvenue chez Souk Fashion.
+          <p style="color:rgba(254,255,251,0.65);font-size:1.05rem;line-height:1.8;max-width:460px;margin-bottom:2.5rem;">
+            Des caftans brodés à la main, des djellabas en pure laine, des jabadors de prestige.
+            Chaque pièce raconte l'histoire millénaire du savoir-faire artisanal marocain.
           </p>
 
-          <div class="flex gap-4">
-            <a href="#femme" class="btn-primary">Explorer Femme →</a>
-            <a href="#homme" class="btn-outline">Explorer Homme</a>
+          <div style="display:flex;gap:1rem;margin-bottom:1rem;">
+            <a href="#femme" class="btn-outline">Collection Femme</a>
+            <a href="#homme" class="btn-outline">Collection Homme</a>
           </div>
 
-          <div class="hero-stats">
-            <div>
-              <div class="hero-stat-number">500+</div>
-              <div class="hero-stat-label">Produits disponibles</div>
-            </div>
-            <div>
-              <div class="hero-stat-number">2K+</div>
-              <div class="hero-stat-label">Clients satisfaits</div>
-            </div>
-            <div>
-              <div class="hero-stat-number">48h</div>
-              <div class="hero-stat-label">Livraison Maroc</div>
-            </div>
-          </div>
         </div>
 
-        <!-- Image droite -->
-        <div class="flex-1 flex justify-end" style="padding-right:2rem">
-          <div class="hero-image-wrap">
-            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=520&q=85"
-              alt="Souk Fashion"
-              style="width:420px; height:560px; object-fit:cover; border-radius:1.5rem; box-shadow: 0 40px 80px rgba(0,0,0,0.4)"/>
-          </div>
-        </div>
+        <!-- Images -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:end;">
 
+          <div class="hero-image-container" style="margin-bottom:2rem;">
+            <img src="img/image4.png"
+              alt="Caftan"
+              style="width:100%;height:380px;object-fit:cover;border-radius:1.75rem;"/>
+            <div class="hero-tag" style="bottom:-16px;left:16px;right:auto;top:auto;">
+              <div style="font-size:0.65rem;color:#c8974e;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px;">Bestseller</div>
+              <div style="font-size:0.85rem;font-weight:700;">Caftan Royal</div>
+            </div>
+          </div>
+
+          <div style="position:relative;">
+            <img src="img/image5.png"
+              alt="Djellaba"
+              style="width:100%;height:300px;object-fit:cover;border-radius:1.75rem;"/>
+            <div class="hero-tag" style="bottom:-16px;right:16px;left:auto;top:auto;">
+              <div style="font-size:0.65rem;color:#c8974e;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px;">Nouveau</div>
+              <div style="font-size:0.85rem;font-weight:700;">Djellaba Royale</div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
 
 
     <!-- ========== COLLECTION FEMME ========== -->
-    <section id="femme" style="padding: 6rem 2rem 5rem; background:#fefffb;">
+    <section id="femme" class="section-wrap">
       <div class="max-w-7xl mx-auto">
-        <div class="flex items-end justify-between mb-10">
+
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:0.5rem;">
           <div>
-            <p class="section-label" style="color:#dc6e4b">Notre sélection</p>
-            <h2 class="section-titre" style="color:#0d2648">Mode Femme</h2>
-            <div class="section-divider" style="background:#dc6e4b"></div>
+            <p class="section-eyebrow" style="color:#dc6e4b;">Artisanat marocain</p>
+            <h2 class="section-titre" style="color:#0d2648;">Mode Femme</h2>
           </div>
-          <a href="#homme" style="color:#0d2648; font-size:0.85rem; font-weight:600; opacity:0.5;">Voir aussi → Homme</a>
+          <p style="color:rgba(13,38,72,0.45);font-size:0.8rem;">
+            <span id="count-femme">8</span> pièces disponibles
+          </p>
         </div>
-        <div id="grille-femme" class="grid grid-cols-4 gap-6"></div>
+        <div class="section-divider"></div>
+
+        <!-- Filtres supprimés -->
+
+        <div id="grille-femme" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;"></div>
       </div>
     </section>
 
 
-    <!-- ========== COLLECTION HOMME ========== -->
-    <section id="homme" style="padding: 5rem 2rem; background:#f7f3ee;">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex items-end justify-between mb-10">
-          <div>
-            <p class="section-label" style="color:#c8974e">Notre sélection</p>
-            <h2 class="section-titre" style="color:#0d2648">Mode Homme</h2>
-            <div class="section-divider" style="background:#c8974e"></div>
-          </div>
-          <a href="#femme" style="color:#0d2648; font-size:0.85rem; font-weight:600; opacity:0.5;">Voir aussi → Femme</a>
+    <!-- ========== BANDEAU ARTISANAT ========== -->
+    <div style="background:linear-gradient(135deg,#0d2648,#152f5e);padding:3rem 2rem;text-align:center;position:relative;overflow:hidden;">
+      <div style="position:absolute;inset:0;pointer-events:none;"></div>
+      <div class="max-w-5xl mx-auto" style="display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;position:relative;z-index:1;">
+        <div style="text-align:center;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;color:#c8974e;"><i class="fa-solid fa-scissors"></i></div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fefffb;margin-bottom:0.25rem;">Broderie Main</div>
+          <div style="color:rgba(254,255,251,0.5);font-size:0.8rem;">Artisans certifiés</div>
         </div>
-        <div id="grille-homme" class="grid grid-cols-4 gap-6"></div>
+        <div style="text-align:center;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;color:#c8974e;"><i class="fa-solid fa-star-and-crescent"></i></div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fefffb;margin-bottom:0.25rem;">100% Marocain</div>
+          <div style="color:rgba(254,255,251,0.5);font-size:0.8rem;">Fabriqué au Maroc</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;color:#c8974e;"><i class="fa-solid fa-gem"></i></div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fefffb;margin-bottom:0.25rem;">Tissus Premium</div>
+          <div style="color:rgba(254,255,251,0.5);font-size:0.8rem;">Soie, velours, lin</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;color:#c8974e;"><i class="fa-solid fa-truck-fast"></i></div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fefffb;margin-bottom:0.25rem;">Livraison 48h</div>
+          <div style="color:rgba(254,255,251,0.5);font-size:0.8rem;">Partout au Maroc</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ========== COLLECTION HOMME ========== -->
+    <section id="homme" class="section-wrap alt">
+      <div class="max-w-7xl mx-auto">
+
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:0.5rem;">
+          <div>
+            <p class="section-eyebrow" style="color:#c8974e;">Tradition & prestige</p>
+            <h2 class="section-titre" style="color:#0d2648;">Mode Homme</h2>
+          </div>
+          <p style="color:rgba(13,38,72,0.45);font-size:0.8rem;">
+            <span id="count-homme">8</span> pièces disponibles
+          </p>
+        </div>
+        <div class="section-divider" style="background:linear-gradient(to right,#c8974e,#dc6e4b);"></div>
+
+        <!-- Filtres supprimés -->
+
+        <div id="grille-homme" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;"></div>
       </div>
     </section>
 
 
     <!-- ========== NEWSLETTER ========== -->
     <section id="newsletter" class="newsletter-section">
-      <div style="max-width:640px; margin:0 auto; text-align:center;">
-        <p class="section-label" style="color:#dc6e4b; margin-bottom:0.75rem">Restez informé</p>
-        <h2 style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:700; color:white; margin-bottom:1rem;">
-          Tendances &amp; offres exclusives
+      <div style="max-width:600px;margin:0 auto;text-align:center;position:relative;z-index:1;">
+        <div style="font-size:2.5rem;margin-bottom:1rem;color:#dc6e4b;"><i class="fa-solid fa-envelope-open-text"></i></div>
+        <p class="section-eyebrow" style="color:#dc6e4b;margin-bottom:0.75rem;">Restez informé</p>
+        <h2 style="font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:700;color:white;margin-bottom:1rem;line-height:1.15;">
+          Nouveautés &amp; offres<br/><span style="color:#c8974e;font-style:italic;">exclusives</span>
         </h2>
-        <p style="color:rgba(255,255,255,0.6); font-size:0.95rem; margin-bottom:2.5rem; line-height:1.7;">
-          Inscrivez-vous et recevez <strong style="color:white">-10%</strong> sur votre première commande
-          ainsi que les dernières nouveautés en avant-première.
+        <p style="color:rgba(255,255,255,0.55);font-size:0.95rem;margin-bottom:2.5rem;line-height:1.7;">
+          Inscrivez-vous et recevez <strong style="color:#c8974e;">-10%</strong> sur votre première commande
+          + les dernières créations en avant-première.
         </p>
-        <form onsubmit="inscrireNewsletter(event)" style="display:flex; gap:10px; max-width:480px; margin:0 auto;">
-          <input type="email" id="email-newsletter" placeholder="votre@email.com" required
-            class="newsletter-input"/>
-          <button type="submit" class="btn-primary" style="white-space:nowrap">S'inscrire →</button>
+        <form onsubmit="inscrireNewsletter(event)" style="display:flex;gap:10px;max-width:460px;margin:0 auto;">
+          <input type="email" id="email-newsletter" placeholder="votre@email.com" required class="newsletter-input"/>
+          <button type="submit" class="btn-primary" style="white-space:nowrap;padding:15px 28px;">S'inscrire →</button>
         </form>
       </div>
     </section>
@@ -170,105 +221,141 @@
   <!-- ========== FOOTER ========== -->
   <footer>
     <div class="max-w-7xl mx-auto px-8 py-14">
-      <div style="display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:3rem; padding-bottom:3rem; border-bottom:1px solid rgba(13,38,72,0.12);">
-
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(13,38,72,0.12);">
         <div>
-          <img src="img/logo.png" alt="Souk Fashion" style="height:52px; margin-bottom:1.25rem"/>
-          <p style="color:rgba(13,38,72,0.6); font-size:0.875rem; line-height:1.7; max-width:260px;">
-            Votre destination mode au Maroc. Style, qualité et prix accessibles pour femme et homme.
+          <img src="img/logo.png" alt="Souk Fashion" style="height:52px;margin-bottom:1.25rem;"/>
+          <p style="color:rgba(13,38,72,0.6);font-size:0.875rem;line-height:1.7;max-width:280px;">
+            Votre destination mode traditionnelle marocaine. Caftans, djellabas, jabadors — l'artisanat marocain au meilleur prix.
           </p>
         </div>
-
         <div>
-          <h4 style="font-weight:700; color:#0d2648; margin-bottom:1.25rem; font-size:0.875rem; letter-spacing:1px; text-transform:uppercase;">Boutique</h4>
-          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.6rem;">
-            <li><a href="#femme" style="color:rgba(13,38,72,0.6); font-size:0.875rem; text-decoration:none;">Collection Femme</a></li>
-            <li><a href="#homme" style="color:rgba(13,38,72,0.6); font-size:0.875rem; text-decoration:none;">Collection Homme</a></li>
-            <li><a href="#" style="color:rgba(13,38,72,0.6); font-size:0.875rem; text-decoration:none;">Nouveautés</a></li>
+          <h4 style="font-weight:800;color:#0d2648;margin-bottom:1.25rem;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;">Boutique</h4>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.65rem;">
+            <li><a href="#femme" style="color:rgba(13,38,72,0.6);font-size:0.875rem;text-decoration:none;">Caftans Femme</a></li>
+            <li><a href="#homme" style="color:rgba(13,38,72,0.6);font-size:0.875rem;text-decoration:none;">Djellabas Homme</a></li>
+            <li><a href="#" style="color:rgba(13,38,72,0.6);font-size:0.875rem;text-decoration:none;">Nouveautés</a></li>
           </ul>
         </div>
-
         <div>
-          <h4 style="font-weight:700; color:#0d2648; margin-bottom:1.25rem; font-size:0.875rem; letter-spacing:1px; text-transform:uppercase;">Aide</h4>
-          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.6rem;">
-            <li><a href="#" style="color:rgba(13,38,72,0.6); font-size:0.875rem; text-decoration:none;">FAQ</a></li>
-            <li><a href="#" style="color:rgba(13,38,72,0.6); font-size:0.875rem; text-decoration:none;">Livraison & Retours</a></li>
-            <li><a href="#" style="color:rgba(13,38,72,0.6); font-size:0.875rem; text-decoration:none;">Guide des tailles</a></li>
-            <li><a href="#" style="color:rgba(13,38,72,0.6); font-size:0.875rem; text-decoration:none;">Contact</a></li>
+          <h4 style="font-weight:800;color:#0d2648;margin-bottom:1.25rem;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;">Aide</h4>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.65rem;">
+            <li><a href="#" style="color:rgba(13,38,72,0.6);font-size:0.875rem;text-decoration:none;">FAQ</a></li>
+            <li><a href="#" style="color:rgba(13,38,72,0.6);font-size:0.875rem;text-decoration:none;">Livraison & Retours</a></li>
+            <li><a href="#" style="color:rgba(13,38,72,0.6);font-size:0.875rem;text-decoration:none;">Guide des tailles</a></li>
+            <li><a href="#" style="color:rgba(13,38,72,0.6);font-size:0.875rem;text-decoration:none;">Contact</a></li>
           </ul>
         </div>
-
         <div>
-          <h4 style="font-weight:700; color:#0d2648; margin-bottom:1.25rem; font-size:0.875rem; letter-spacing:1px; text-transform:uppercase;">Contact</h4>
-          <p style="color:rgba(13,38,72,0.6); font-size:0.875rem; margin-bottom:0.4rem;">soukfashion.ma</p>
-          <p style="color:rgba(13,38,72,0.6); font-size:0.875rem;">contact@soukfashion.ma</p>
+          <h4 style="font-weight:800;color:#0d2648;margin-bottom:1.25rem;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;">Contact</h4>
+          <p style="color:rgba(13,38,72,0.6);font-size:0.875rem;margin-bottom:0.5rem;"><i class="fa-solid fa-envelope" style="color:#dc6e4b;margin-right:6px;"></i> contact@soukfashion.ma</p>
+          <p style="color:rgba(13,38,72,0.6);font-size:0.875rem;margin-bottom:0.5rem;"><i class="fa-brands fa-whatsapp" style="color:#25D366;margin-right:6px;"></i> +212 629 552 187</p>
+          <p style="color:rgba(13,38,72,0.6);font-size:0.875rem;"><i class="fa-solid fa-globe" style="color:#0d2648;margin-right:6px;"></i> soukfashion.ma</p>
         </div>
-
       </div>
-      <p style="text-align:center; color:rgba(13,38,72,0.4); font-size:0.8rem; padding-top:2rem;">
-        © 2026 Souk Fashion by Salma EL QADI. Tous droits réservés.
+      <p style="text-align:center;color:rgba(13,38,72,0.4);font-size:0.8rem;padding-top:2rem;">
+        © 2026 Souk Fashion by Salma EL QADI — Artisanat Marocain Authentique 🇲🇦
       </p>
     </div>
   </footer>
 
 
   <!-- ========== MODAL PRODUIT ========== -->
-  <div id="fond-modal" onclick="fermerModal()" class="hidden fixed inset-0 z-50" style="background:rgba(13,38,72,0.7); backdrop-filter:blur(4px);"></div>
+  <div id="fond-modal" onclick="fermerModal()" class="hidden fixed inset-0 z-50"></div>
   <div id="fenetre-produit" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div style="background:#fefffb; border-radius:1.5rem; overflow:hidden; box-shadow:0 40px 100px rgba(13,38,72,0.25); width:680px; display:flex;" onclick="event.stopPropagation()">
-      <img id="photo-produit" src="" alt=""
-        style="width:280px; min-height:380px; object-fit:cover; flex-shrink:0;"/>
-      <div style="padding:2rem; display:flex; flex-direction:column; justify-content:space-between; flex:1;">
+    <div style="background:#fefffb;border-radius:1.75rem;overflow:hidden;box-shadow:0 50px 120px rgba(13,38,72,0.3);width:700px;display:flex;" onclick="event.stopPropagation()">
+      <div style="position:relative;width:300px;flex-shrink:0;">
+        <img id="photo-produit" src="" alt="" style="width:100%;height:100%;min-height:420px;object-fit:cover;display:block;"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,24,41,0.4),transparent);"></div>
+      </div>
+      <div style="padding:2.25rem;display:flex;flex-direction:column;justify-content:space-between;flex:1;">
         <div>
-          <button onclick="fermerModal()"
-            style="float:right; background:none; border:none; font-size:1.5rem; color:rgba(13,38,72,0.4); cursor:pointer; line-height:1;">×</button>
-          <h2 id="nom-produit"  style="font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; color:#0d2648; margin-bottom:0.5rem;"></h2>
-          <p  id="desc-produit" style="color:rgba(13,38,72,0.55); font-size:0.875rem; line-height:1.6; margin-bottom:1.25rem;"></p>
-          <span id="prix-produit" style="font-size:1.75rem; font-weight:800; color:#dc6e4b; display:block; margin-bottom:1.5rem;"></span>
-          <p style="font-size:0.8rem; font-weight:700; color:#0d2648; letter-spacing:1px; text-transform:uppercase; margin-bottom:0.75rem;">Taille</p>
-          <div id="choix-tailles" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+          <button onclick="fermerModal()" style="float:right;background:none;border:none;font-size:1.5rem;color:rgba(13,38,72,0.35);cursor:pointer;line-height:1;">×</button>
+          <h2 id="nom-produit" style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:#0d2648;margin-bottom:0.5rem;clear:both;"></h2>
+          <p id="desc-produit" style="color:rgba(13,38,72,0.55);font-size:0.875rem;line-height:1.65;margin-bottom:1.5rem;"></p>
+          <div style="display:flex;align-items:baseline;gap:0.5rem;margin-bottom:1.75rem;">
+            <span id="prix-produit" style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:#dc6e4b;"></span>
+            <span style="color:rgba(13,38,72,0.4);font-size:0.8rem;">MAD</span>
+          </div>
+          <p style="font-size:0.72rem;font-weight:800;color:#0d2648;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.75rem;">Taille</p>
+          <div id="choix-tailles" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
         </div>
-        <button id="bouton-ajouter"
-          style="margin-top:1.5rem; width:100%; background:#0d2648; color:white; border:none; padding:14px; border-radius:999px; font-size:0.875rem; font-weight:700; cursor:pointer; letter-spacing:0.5px;">
-          Ajouter au panier →
-        </button>
+        <div style="margin-top:2rem;">
+          <button id="bouton-ajouter" class="btn-primary" style="width:100%;justify-content:center;padding:16px;">
+            🛒 Ajouter au panier
+          </button>
+          <button onclick="fermerModal()" style="width:100%;margin-top:0.75rem;background:none;border:none;color:rgba(13,38,72,0.45);font-size:0.8rem;cursor:pointer;padding:8px;">
+            Continuer mes achats
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
 
   <!-- ========== NOTIFICATION ========== -->
-  <div id="notification"
-    class="hidden fixed z-50"
-    style="bottom:2rem; left:50%; transform:translateX(-50%); background:#0d2648; color:white; padding:12px 24px; border-radius:999px; font-size:0.875rem; font-weight:600; box-shadow:0 8px 30px rgba(13,38,72,0.3); white-space:nowrap;">
+  <div id="notification" class="hidden fixed z-50"
+    style="bottom:2rem;left:50%;transform:translateX(-50%);background:#0d2648;color:white;padding:14px 28px;border-radius:999px;font-size:0.875rem;font-weight:600;box-shadow:0 10px 40px rgba(13,38,72,0.35);white-space:nowrap;border:1px solid rgba(200,151,78,0.3);">
   </div>
 
 
   <!-- ========== PANIER ========== -->
   <div id="panier" class="hidden fixed inset-0 z-50 flex justify-end">
-    <div onclick="fermerPanier()" style="flex:1; background:rgba(13,38,72,0.5); backdrop-filter:blur(4px);"></div>
-    <div style="width:400px; background:#fefffb; display:flex; flex-direction:column; box-shadow:-20px 0 60px rgba(13,38,72,0.15);">
+    <div onclick="fermerPanier()" style="flex:1;background:rgba(10,24,41,0.55);backdrop-filter:blur(6px);"></div>
+    <div style="width:420px;background:#fefffb;display:flex;flex-direction:column;box-shadow:-30px 0 80px rgba(13,38,72,0.2);">
 
-      <div style="background:#0d2648; color:#fefffb; padding:1.25rem 1.5rem; display:flex; align-items:center; justify-content:space-between;">
-        <h3 style="font-weight:700; font-size:1.1rem;">Mon Panier 🛒</h3>
-        <button onclick="fermerPanier()" style="background:none; border:none; color:rgba(254,255,251,0.6); font-size:1.75rem; cursor:pointer; line-height:1;">×</button>
-      </div>
-
-      <div id="liste-panier" style="flex:1; overflow-y:auto; padding:1.25rem; display:flex; flex-direction:column; gap:0.75rem;">
-        <p style="color:rgba(13,38,72,0.4); font-size:0.875rem; text-align:center; margin-top:3rem;">Votre panier est vide.</p>
-      </div>
-
-      <div style="padding:1.25rem; border-top:1px solid rgba(13,38,72,0.08); background:white;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
-          <span style="font-weight:700; color:#0d2648; font-size:1.1rem;">Total</span>
-          <span id="total-panier" style="font-weight:800; color:#dc6e4b; font-size:1.25rem;">0 MAD</span>
+      <div style="background:linear-gradient(135deg,#0d2648,#152f5e);color:#fefffb;padding:1.5rem 1.75rem;display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;"><i class="fa-solid fa-bag-shopping" style="margin-right:8px;"></i>Mon Panier</h3>
+          <p style="color:rgba(254,255,251,0.5);font-size:0.75rem;margin-top:2px;">Artisanat marocain authentique 🇲🇦</p>
         </div>
-        <button onclick="commander()" class="btn-primary" style="width:100%; text-align:center;">Commander maintenant →</button>
-        <button onclick="fermerPanier()"
-          style="width:100%; margin-top:0.75rem; background:none; border:1.5px solid rgba(13,38,72,0.15); color:#0d2648; padding:12px; border-radius:999px; font-size:0.875rem; font-weight:600; cursor:pointer;">
+        <button onclick="fermerPanier()" style="background:none;border:none;color:rgba(254,255,251,0.5);font-size:1.75rem;cursor:pointer;line-height:1;">×</button>
+      </div>
+
+      <div id="liste-panier" style="flex:1;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:0.85rem;">
+        <p style="color:rgba(13,38,72,0.35);font-size:0.875rem;text-align:center;margin-top:3rem;line-height:1.7;">
+          Votre panier est vide.<br/>
+          <span style="font-size:0.8rem;">Découvrez nos caftans et djellabas 👆</span>
+        </p>
+      </div>
+
+      <div style="padding:1.5rem 1.75rem;border-top:1px solid rgba(13,38,72,0.08);background:white;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+          <span style="font-weight:700;color:#0d2648;font-size:1rem;">Total</span>
+          <span id="total-panier" style="font-family:'Playfair Display',serif;font-weight:800;color:#dc6e4b;font-size:1.5rem;">0 MAD</span>
+        </div>
+        <button onclick="commander()" class="btn-primary" style="width:100%;justify-content:center;padding:16px;font-size:0.9rem;">
+          <i class="fa-brands fa-whatsapp" style="font-size:1.1rem;"></i> Commander via WhatsApp
+        </button>
+        <button onclick="fermerPanier()" style="width:100%;margin-top:0.75rem;background:none;border:1.5px solid rgba(13,38,72,0.12);color:#0d2648;padding:12px;border-radius:999px;font-size:0.85rem;font-weight:600;cursor:pointer;">
           Continuer les achats
         </button>
       </div>
+    </div>
+  </div>
+
+
+  <!-- ========== FAVORIS ========== -->
+  <div id="favoris" class="hidden fixed inset-0 z-50 flex justify-end">
+    <div onclick="fermerFavoris()" style="flex:1;background:rgba(10,24,41,0.55);backdrop-filter:blur(6px);"></div>
+    <div style="width:420px;background:#fefffb;display:flex;flex-direction:column;box-shadow:-30px 0 80px rgba(13,38,72,0.2);">
+
+      <!-- Header -->
+      <div style="background:linear-gradient(135deg,#722F37,#a84455);color:#fefffb;padding:1.5rem 1.75rem;display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;"><i class="fa-solid fa-heart" style="margin-right:8px;"></i>Mes Favoris</h3>
+          <p style="color:rgba(254,255,251,0.55);font-size:0.75rem;margin-top:2px;">Vos pièces coup de cœur</p>
+        </div>
+        <button onclick="fermerFavoris()" style="background:none;border:none;color:rgba(254,255,251,0.5);font-size:1.75rem;cursor:pointer;line-height:1;">×</button>
+      </div>
+
+      <!-- Liste favoris -->
+      <div id="liste-favoris" style="flex:1;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:0.85rem;">
+        <p style="color:rgba(13,38,72,0.35);font-size:0.875rem;text-align:center;margin-top:3rem;line-height:1.7;">
+          Aucun favori pour l'instant.<br/>
+          <span style="font-size:0.8rem;">Cliquez sur 🤍 pour ajouter des pièces 👆</span>
+        </p>
+      </div>
+
     </div>
   </div>
 
